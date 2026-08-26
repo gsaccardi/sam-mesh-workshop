@@ -1,5 +1,7 @@
 # SAM Mesh Workshop
 
+[![CI](https://github.com/gsaccardi/sam-mesh-workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/gsaccardi/sam-mesh-workshop/actions/workflows/ci.yml)
+
 A polished, 60-minute hands-on introduction to the [Sovereign Agent Mesh](https://sam-mesh.dev/): connect a Mac to a public mesh, discover a remote MCP service, and invoke a tool through a local zero-trust gateway.
 
 This repository is designed for live teaching. The happy path is one memorable command at each stage, presenter failure modes are documented, and an honest offline rehearsal keeps the story moving when a venue network does not.
