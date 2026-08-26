@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help doctor install join up status demo demo-offline down test lint check
+.PHONY: help doctor install join up status demo demo-offline down preview test lint check
 
 help: ## Show the available commands
 	@./workshop help
@@ -29,6 +29,9 @@ demo-offline: ## Rehearse the same story with deterministic output
 down: ## Gracefully stop the workshop node
 	@./workshop down
 
+preview: ## Re-render the animated README terminal preview (macOS)
+	@./scripts/render-preview.sh assets/workshop-preview.gif
+
 lint: ## Parse every Bash script and check repository hygiene
 	@./tests/lint.sh
 
@@ -36,4 +39,3 @@ test: ## Run dependency-free tests
 	@./tests/test.sh
 
 check: lint test ## Run the same checks as CI
-

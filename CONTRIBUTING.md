@@ -9,6 +9,8 @@ make check
 ./workshop demo offline
 ```
 
+If terminal copy or timing changes, regenerate the committed README animation on macOS with `make preview` and review the resulting GIF before committing it.
+
 Live public-mesh tests are deliberately not part of CI: they require identity enrollment and depend on external peers. If a change touches live commands, test it manually on macOS and describe the result in the pull request without attaching credentials or identity state.
 
 ## Pull requests
@@ -21,4 +23,3 @@ Live public-mesh tests are deliberately not part of CI: they require identity en
 - Never commit `.workshop/`, tokens, identity databases, peer-specific recordings, or participant data.
 
 Security-sensitive reports belong in a private advisory, as described in [SECURITY.md](SECURITY.md).
-

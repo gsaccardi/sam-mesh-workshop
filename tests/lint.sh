@@ -25,7 +25,11 @@ check_bash_syntax() {
 
 check_executable_bits() {
   local file
-  for file in "$ROOT/workshop" "$ROOT/tests/lint.sh" "$ROOT/tests/test.sh"; do
+  for file in \
+    "$ROOT/workshop" \
+    "$ROOT/scripts/render-preview.sh" \
+    "$ROOT/tests/lint.sh" \
+    "$ROOT/tests/test.sh"; do
     [[ -x "$file" ]] || {
       printf '%s is not executable\n' "$file" >&2
       return 1
@@ -37,7 +41,7 @@ check_conflict_markers() {
   local file
   while IFS= read -r file; do
     [[ "$file" == "$ROOT/tests/lint.sh" ]] && continue
-    if grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file" >/dev/null; then
+    if grep -Iq . "$file" && grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file" >/dev/null; then
       printf 'Conflict marker in %s\n' "$file" >&2
       return 1
     fi
@@ -71,7 +75,9 @@ check_required_files() {
   local file
   for file in \
     README.md WORKSHOP.md FACILITATOR_GUIDE.md SECURITY.md CONTRIBUTING.md \
-    LICENSE Makefile docs/architecture.md docs/troubleshooting.md; do
+    LICENSE Makefile assets/workshop-preview.gif docs/architecture.md \
+    docs/troubleshooting.md scripts/render-preview.sh \
+    scripts/render-preview.swift; do
     [[ -s "$ROOT/$file" ]] || {
       printf 'Missing or empty required file: %s\n' "$file" >&2
       return 1
@@ -92,6 +98,7 @@ if command -v shellcheck >/dev/null 2>&1; then
     "$ROOT/workshop" \
     "$ROOT/scripts/lib.sh" \
     "$ROOT/scripts/commands.sh" \
+    "$ROOT/scripts/render-preview.sh" \
     "$ROOT/tests/lint.sh" \
     "$ROOT/tests/test.sh"
 else

@@ -4,6 +4,12 @@ A polished, 60-minute hands-on introduction to the [Sovereign Agent Mesh](https:
 
 This repository is designed for live teaching. The happy path is one memorable command at each stage, presenter failure modes are documented, and an honest offline rehearsal keeps the story moving when a venue network does not.
 
+<p align="center">
+  <img src="assets/workshop-preview.gif" alt="Animated terminal preview of the four-stage SAM Mesh workshop offline rehearsal" width="960">
+</p>
+
+<p align="center"><em>Deterministic offline rehearsal shown above; the live lab performs the same flow against the SAM community mesh.</em></p>
+
 > [!IMPORTANT]
 > This is an independent educational workshop, not an official Google project. SAM itself is experimental and [not an officially supported Google product](https://github.com/google/sam#disclaimer). Use public meshes only with non-sensitive workshop data.
 
@@ -84,6 +90,12 @@ The repository has dependency-free tests, Bash syntax checks, a pinned-permissio
 make check
 ```
 
+The terminal preview is reproducible on macOS rather than being an opaque screen recording:
+
+```bash
+make preview
+```
+
 ## Upstream references
 
 - [SAM documentation](https://sam-mesh.dev/docs/)
@@ -97,4 +109,3 @@ Workshop content last reviewed against upstream on **2026-08-26**.
 ## License
 
 Workshop code and prose are available under the [MIT License](LICENSE). SAM is a separate Apache-2.0-licensed upstream project; downloading its binaries does not change this repository's license.
-
