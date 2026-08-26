@@ -1,0 +1,8 @@
+version: "v1alpha1"
+
+# Destination-local attenuation can narrow a centrally granted capability.
+# It cannot grant a capability the caller's token does not already contain.
+attenuation:
+  policies:
+    - 'deny if user("suspended-workshop-user");'
+

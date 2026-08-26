@@ -1,0 +1,10 @@
+# Workshop-local SAM identity, tokens, binaries, logs, and demo output.
+.workshop/
+
+# macOS and editor noise.
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+

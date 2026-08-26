@@ -1,0 +1,23 @@
+# 1/4 — The local MCP contract
+→ An agent talks to one loopback endpoint; SAM handles the mesh.
+get_mesh_info	Get information about the mesh network
+discover_remote_services	Discover named services across authorized peers
+find_remote_tools	List tools exposed by one remote peer
+call_remote_tool	Invoke an authorized tool through the P2P stream proxy
+
+# 2/4 — Mesh visibility
+→ Ask the node—not the public internet—for its current mesh view.
+{"connected_peers":3,"known_peers":7,"mesh":"sam","router_connected":true}
+
+# 3/4 — Capability discovery
+→ Looking for an 'everything' MCP provider…
+{"peer_id":"12D3KooWWorkshopPeer7xQ9m2","srv_name":"everything","srv_description":"MCP everything test server","type":"mcp"}
+✓ Selected provider 12D3KooWWo…7xQ9m2
+everything.echo	Echo text
+everything.get-sum	Add two numbers
+
+# 4/4 — Policy-gated remote execution
+→ Calling everything.get-sum with 37.5 + 5.2
+The sum of 37.5 and 5.2 is 42.7.
+✓ A local MCP call crossed the encrypted P2P mesh and returned a remote result.
+→ The memorable point: connectivity did not imply authorization; policy granted a named capability.

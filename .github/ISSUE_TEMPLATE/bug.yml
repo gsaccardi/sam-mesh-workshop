@@ -1,0 +1,52 @@
+name: Workshop bug
+description: Report a reproducible problem without including credentials or identity data.
+title: "[bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Redact API tokens, identity records, OIDC details, participant data, and private logs. Security vulnerabilities belong in a private advisory.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Workshop stage
+      options:
+        - doctor
+        - install
+        - join
+        - up / status
+        - live demo
+        - offline demo
+        - down
+        - documentation
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS and CPU
+      placeholder: "macOS 15.x, Apple Silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include commands and redacted output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed credentials, identities, participant data, and sensitive logs.
+          required: true
+

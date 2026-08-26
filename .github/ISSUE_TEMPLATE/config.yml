@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: SAM upstream documentation
+    url: https://sam-mesh.dev/docs/
+    about: Check current SAM behavior and command syntax.
+  - name: SAM upstream issue tracker
+    url: https://github.com/google/sam/issues
+    about: Report confirmed issues in SAM itself, not this workshop wrapper.
+

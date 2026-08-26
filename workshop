@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly WORKSHOP_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+
+# shellcheck source=scripts/lib.sh
+source "$WORKSHOP_ROOT/scripts/lib.sh"
+# shellcheck source=scripts/commands.sh
+source "$WORKSHOP_ROOT/scripts/commands.sh"
+
+main() {
+  local command="${1:-help}"
+  if [[ $# -gt 0 ]]; then
+    shift
+  fi
+
+  case "$command" in
+    help|-h|--help) command_help "$@" ;;
+    doctor)         command_doctor "$@" ;;
+    install)        command_install "$@" ;;
+    join)           command_join "$@" ;;
+    up|start)       command_up "$@" ;;
+    status)         command_status "$@" ;;
+    demo)           command_demo "$@" ;;
+    down|stop)      command_down "$@" ;;
+    *)
+      fail "Unknown command: $command"
+      printf '\n'
+      command_help >&2
+      return 64
+      ;;
+  esac
+}
+
+main "$@"
+

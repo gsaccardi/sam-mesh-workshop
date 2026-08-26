@@ -1,0 +1,23 @@
+{
+  "roles": [
+    {
+      "name": "workshop-caller",
+      "allowed_targets": [
+        "role:workshop-provider"
+      ],
+      "allowed_services": [
+        "system://sam.catalog",
+        "mcp://everything"
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "role": "workshop-caller",
+      "members": [
+        "group:workshop-attendees"
+      ]
+    }
+  ]
+}
+
